@@ -1,9 +1,12 @@
 const express = require('express')
 require('dotenv').config()
+const productRouter = require('./routers/productRouter')
+const connectDB = require('./config/db')
 
 const app = express()
-
+connectDB()
 app.use(express.json())
+app.use('/api/product',productRouter)
 
 app.get('/',(req,res) => {
     res.status(200).json({

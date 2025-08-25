@@ -7,4 +7,6 @@ const ShopSchema = new mongoose.Schema({
     isStock:Boolean
 },{timestamps:true})
 
-module.exports = mongoose.model('Product',ShopSchema)
+ const Product = mongoose.model('Product',ShopSchema)
+
+ module.exports = Product
